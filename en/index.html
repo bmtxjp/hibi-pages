@@ -94,6 +94,7 @@
       "featureList": [
         "Entries saved on your device (the people behind hibi can’t access them)",
         "Backups to your own Google Drive",
+        "Memories tab (a new set of past entries every day)",
         "On This Day (look back on entries from the same date)",
         "Quote a past entry and continue it",
         "Photo cards and Gallery view",
@@ -610,6 +611,33 @@ a{color:inherit;text-decoration:none}
    640〜1023px で版面いっぱい（560px）に広げると、画面の文字が端末の絵の 1.6 倍になって縮尺がばらつく */
 .lp-feats .lp-plate{max-width:366px}
 @media (min-width:1024px){ .lp-plate{margin-bottom:26px} .lp-feats .lp-plate{max-width:none} }
+
+/* =======================================================================
+   思い出の節の題名の列（2026-12-16）
+   「どういう日か」の切り口を、アプリの中の本物の題名で見せる（locales の memories.daily と同じ言葉）。線は --lp-edge の細罫。
+   スマホ = 文 → 端末 → 題名の列 → マンスリーの 1 文 / PC = 左の欄に文・題名の列・1 文、右に端末
+   ======================================================================= */
+.lp-days{margin-top:44px}
+.lp-dayscap{font-size:12.5px;letter-spacing:.06em;color:var(--lp-dim);line-height:1;margin-bottom:14px}
+.lp-days ul{list-style:none;border-bottom:1px solid var(--lp-edge)}
+.lp-days li{border-top:1px solid var(--lp-edge);padding:11px 0;font-family:var(--lp-font-serif);font-weight:500;
+  font-size:16px;line-height:1.5;letter-spacing:.06em;color:var(--lp-sub);font-feature-settings:'palt' 1}
+.lp-days .lp-p{margin-top:24px}
+@media (min-width:1024px){
+  .lp-unit.lp-mem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;row-gap:0}
+  .lp-mem>.lp-txt{grid-area:1 / 1}
+  .lp-mem>.lp-art{grid-area:1 / 2 / 3 / 3}
+  .lp-mem>.lp-days{grid-area:2 / 1;max-width:500px;margin-top:30px}
+  .lp-days li{font-size:16px;padding:6px 0}
+  .lp-days .lp-p{margin-top:18px}
+}
+@media (min-width:1280px){
+  .lp-mem>.lp-days{margin-top:40px}
+  .lp-days li{font-size:17px;padding:9px 0}
+  .lp-days .lp-p{margin-top:24px}
+}
+.lp-dayscap{letter-spacing:.01em}
+.lp-days li{letter-spacing:0}
 </style>
 
 <header class="lp-header">
@@ -694,8 +722,34 @@ a{color:inherit;text-decoration:none}
   <!-- ============ 特徴ユニット × 6 ============ -->
   <div class="lp-wrap">
 
+    <!-- 思い出タブ（1.1.0）。端末 1 台 = 「あの日の今日」と同じ部品・同じ数値。マンスリーレポートの節は外し、題名の列の後の 1 文にまとめた（Kenny 2026-12-16） -->
+    <section class="lp-unit lp-u-right lp-u-wide lp-mem" style="--abw:560px;--abh:720px">
+      <div class="lp-txt">
+        <span class="lp-label">Memories</span>
+        <h2 class="lp-h2"><span class="lp-nw"><span class="lp-k">Flip through</span></span> <span class="lp-nw">the days you wrote.</span></h2>
+        <div class="lp-orn" aria-hidden="true"></div>
+        <p class="lp-p">In the Memories tab, a new set of past entries lines&nbsp;up every day, to flip through one page at a time. The happy days and the unsettled ones, just as you wrote them. It&nbsp;starts once you have 5&nbsp;entries.</p>
+      </div>
+      <div class="lp-art"><div class="lp-artbox">
+        <div class="lp-dev" style="position:absolute;left:100px;top:0;width:360px;border-radius:54px;padding:9px">
+          <div class="lp-scr" style="width:342px;height:702px;border-radius:48px">
+            <div class="lp-shot" style="--x:0px;--y:62px;--w:520px;--h:1068px;--s0:0.6577">
+              <img src="../assets/captures_en/16_memories.jpg" width="520" height="1130" loading="lazy" decoding="async"
+                   alt="The Memories tab. At the top, a photo and a line from an entry under “Happy days”; below it, cards of past entries in a row.">
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <!-- どういう日か = アプリの Daily pick の本物の題名（例） -->
+      <div class="lp-days">
+        <p class="lp-dayscap" id="lp-days-c">On other days</p>
+        <ul aria-labelledby="lp-days-c"><li>Wistful days</li><li>Late-night entries</li><li>One-line days</li><li>Days with photos</li><li>The early days</li></ul>
+        <p class="lp-p">When a month ends, its Monthly Report, with a cover and highlights, joins&nbsp;them&nbsp;here.</p>
+      </div>
+    </section>
+
     <!-- U1 = ストア #03 -->
-    <section class="lp-unit lp-u-right lp-u-wide" style="--abw:560px;--abh:720px">
+    <section class="lp-unit lp-u-left lp-u-wide" style="--abw:560px;--abh:720px">
       <div class="lp-txt">
         <span class="lp-label">On This Day</span>
         <h2 class="lp-h2"><span class="lp-nw">Words from that day,</span> <span class="lp-nw">arriving <span class="lp-k">today</span>.</span></h2>
@@ -715,7 +769,7 @@ a{color:inherit;text-decoration:none}
     </section>
 
     <!-- U2 = ストア #04 -->
-    <section class="lp-unit lp-u-left lp-u-wide" style="--abw:560px;--abh:720px">
+    <section class="lp-unit lp-u-right lp-u-wide" style="--abw:560px;--abh:720px">
       <div class="lp-txt">
         <span class="lp-label">Quote</span>
         <h2 class="lp-h2"><span class="lp-nw"><span class="lp-k">Pick up</span> where</span> <span class="lp-nw">that day left off.</span></h2>
@@ -735,7 +789,7 @@ a{color:inherit;text-decoration:none}
     </section>
 
     <!-- U3 = ストア #05（標本箱 2×2） -->
-    <section class="lp-unit lp-u-right" style="--abw:560px;--abh:522px">
+    <section class="lp-unit lp-u-left" style="--abw:560px;--abh:522px">
       <div class="lp-txt">
         <span class="lp-label">Cards</span>
         <h2 class="lp-h2"><span class="lp-nw">A few words</span> <span class="lp-nw">become a <span class="lp-k">picture</span>.</span></h2>
@@ -775,7 +829,7 @@ a{color:inherit;text-decoration:none}
     </section>
 
     <!-- U4 = ストア #06 -->
-    <section class="lp-unit lp-u-left lp-u-wide" style="--abw:560px;--abh:720px">
+    <section class="lp-unit lp-u-right lp-u-wide" style="--abw:560px;--abh:720px">
       <div class="lp-txt">
         <span class="lp-label">Gallery</span>
         <h2 class="lp-h2"><span class="lp-nw">Your days</span> <span class="lp-nw">become a <span class="lp-k">pattern</span>.</span></h2>
@@ -789,33 +843,6 @@ a{color:inherit;text-decoration:none}
               <img src="../assets/captures_en/06_gallery.jpg" width="520" height="1130" loading="lazy" decoding="async"
                    alt="The Gallery view. Photos from entries are lined up as tiles.">
             </div>
-          </div>
-        </div>
-      </div></div>
-    </section>
-
-    <!-- U5 = ストア #07（2 冊の重ね） -->
-    <section class="lp-unit lp-u-right" style="--abw:560px;--abh:704px">
-      <div class="lp-txt">
-        <span class="lp-label">Monthly Report</span>
-        <h2 class="lp-h2"><span class="lp-nw">Look back on</span> <span class="lp-nw">your last month.</span></h2>
-        <div class="lp-orn" aria-hidden="true"></div>
-        <p class="lp-p">When a month ends, look back on its entries with a cover and highlights. Your Monthly Reports line up on the bookshelf, so you can read them again anytime.</p>
-      </div>
-      <div class="lp-art"><div class="lp-artbox">
-        <div class="lp-lift" style="left:83px;top:0;border-radius:18px;z-index:1">
-          <div class="lp-clip" style="border-radius:17px">
-            <div class="lp-shot" style="--x:0px;--y:128px;--w:520px;--h:926px;--s0:0.6923">
-              <img src="../assets/captures_en/07b_cover_june.jpg" width="520" height="1130" loading="lazy" decoding="async"
-                   alt="The cover of the previous month’s Monthly Report."></div>
-          </div>
-        </div>
-        <div class="lp-lift" style="left:115px;top:59px;border-radius:18px;z-index:2;
-             box-shadow:0 26px 52px rgba(43,29,12,.30),0 8px 18px rgba(43,29,12,.16),0 0 48px rgba(176,122,62,.14),0 -5px 14px rgba(43,29,12,.30)">
-          <div class="lp-clip" style="border-radius:17px">
-            <div class="lp-shot" style="--x:0px;--y:128px;--w:520px;--h:926px;--s0:0.6923">
-              <img src="../assets/captures_en/07a_cover_july.jpg" width="520" height="1130" loading="lazy" decoding="async"
-                   alt="A Monthly Report cover, with a photo from that month filling the page."></div>
           </div>
         </div>
       </div></div>

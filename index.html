@@ -93,6 +93,7 @@
       "featureList": [
         "端末内保存（運営者はアクセス不可）",
         "Google Drive への自分管理バックアップ",
+        "思い出タブ（過去の日記が毎日ちがう組み合わせで並ぶ）",
         "ON THIS DAY（過去の同じ日付の振り返り）",
         "過去の記録を引用して続きを書く",
         "写真つきカード・ギャラリービュー",
@@ -539,6 +540,31 @@ a{color:inherit;text-decoration:none}
    640〜1023px で版面いっぱい（560px）に広げると、画面の文字が端末の絵の 1.6 倍になって縮尺がばらつく */
 .lp-feats .lp-plate{max-width:366px}
 @media (min-width:1024px){ .lp-plate{margin-bottom:26px} .lp-feats .lp-plate{max-width:none} }
+
+/* =======================================================================
+   思い出の節の題名の列（2026-12-16）
+   「どういう日か」の切り口を、アプリの中の本物の題名で見せる（locales の memories.daily と同じ言葉）。線は --lp-edge の細罫。
+   スマホ = 文 → 端末 → 題名の列 → マンスリーの 1 文 / PC = 左の欄に文・題名の列・1 文、右に端末
+   ======================================================================= */
+.lp-days{margin-top:44px}
+.lp-dayscap{font-size:12.5px;letter-spacing:.06em;color:var(--lp-dim);line-height:1;margin-bottom:14px}
+.lp-days ul{list-style:none;border-bottom:1px solid var(--lp-edge)}
+.lp-days li{border-top:1px solid var(--lp-edge);padding:11px 0;font-family:var(--lp-font-serif);font-weight:500;
+  font-size:16px;line-height:1.5;letter-spacing:.06em;color:var(--lp-sub);font-feature-settings:'palt' 1}
+.lp-days .lp-p{margin-top:24px}
+@media (min-width:1024px){
+  .lp-unit.lp-mem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;row-gap:0}
+  .lp-mem>.lp-txt{grid-area:1 / 1}
+  .lp-mem>.lp-art{grid-area:1 / 2 / 3 / 3}
+  .lp-mem>.lp-days{grid-area:2 / 1;max-width:500px;margin-top:30px}
+  .lp-days li{font-size:16px;padding:6px 0}
+  .lp-days .lp-p{margin-top:18px}
+}
+@media (min-width:1280px){
+  .lp-mem>.lp-days{margin-top:40px}
+  .lp-days li{font-size:17px;padding:9px 0}
+  .lp-days .lp-p{margin-top:24px}
+}
 </style>
 
 <header class="lp-header">
@@ -566,7 +592,7 @@ a{color:inherit;text-decoration:none}
         <h1 class="lp-h1"><span class="lp-fvmark"><svg class="wm-svg" viewBox="0 48 329.5 152" aria-hidden="true" focusable="false"><path d="M0,48 h26 v152 h-26 Z"/><path d="M0,150 A47,50 0 0 1 94,150 L68,150 A21,25 0 0 0 26,150 Z"/><path d="M68,148 h26 v52 h-26 Z"/><path d="M120,100 h26 v100 h-26 Z"/><circle cx="133" cy="68.5" r="20.5"/><path d="M176,150 A50,50 0 0 1 276,150 A50,50 0 0 1 176,150 Z M202,150 A24,24 0 0 0 250,150 A24,24 0 0 0 202,150 Z M176,48 h26 v152 h-26 Z"/><path d="M296,100 h26 v100 h-26 Z"/><circle cx="309" cy="68.5" r="20.5"/></svg><span class="wm-sr">hibi</span></span>読み返す日のための、<br class="lp-brsp">日記<span class="lp-hang">。</span></h1>
         <div class="lp-orn" aria-hidden="true"></div>
         <p class="lp-sub">ひとことから、<br class="lp-brsp">自分だけの日記を始める。</p>
-        <p class="lp-lead">hibi は、毎日の出来事や気持ちを、気軽に残せる日記アプリです。</p>
+        <p class="lp-lead">hibi は、毎日の出来事や気持ちを、気軽に残せる<span class="lp-nw">日記アプリです。</span></p>
         <div class="lp-badges">
           <a class="lp-badge" href="https://apps.apple.com/jp/app/id6799611736?pt=129257745&amp;ct=hibi_lp_hero&amp;mt=8">
             <img src="./assets/badges/appstore_ja.svg" width="125" height="46" alt="App Store からダウンロード">
@@ -623,13 +649,39 @@ a{color:inherit;text-decoration:none}
   <!-- ============ 特徴ユニット × 6 ============ -->
   <div class="lp-wrap">
 
+    <!-- 思い出タブ（1.1.0）。端末 1 台 = 「あの日の今日」と同じ部品・同じ数値。マンスリーレポートの節は外し、題名の列の後の 1 文にまとめた（Kenny 2026-12-16） -->
+    <section class="lp-unit lp-u-right lp-u-wide lp-mem" style="--abw:560px;--abh:720px">
+      <div class="lp-txt">
+        <span class="lp-label">思い出</span>
+        <h2 class="lp-h2">書いた日々を、<span class="lp-k">めくる</span><span class="lp-hang">。</span></h2>
+        <div class="lp-orn" aria-hidden="true"></div>
+        <p class="lp-p">「思い出」タブに、過去の日記が毎日ちがう組み合わせで並び、<span class="lp-nw">1 枚</span>ずつめくって読み返せます。うれしかった日も、もやもやした日も、<span class="lp-nw">書いたときのまま。</span><span class="lp-nw">日記が 5 件たまると、並びはじめます。</span></p>
+      </div>
+      <div class="lp-art"><div class="lp-artbox">
+        <div class="lp-dev" style="position:absolute;left:100px;top:0;width:360px;border-radius:54px;padding:9px">
+          <div class="lp-scr" style="width:342px;height:702px;border-radius:48px">
+            <div class="lp-shot" style="--x:0px;--y:62px;--w:520px;--h:1068px;--s0:0.6577">
+              <img src="./assets/captures/16_memories.jpg" width="520" height="1130" loading="lazy" decoding="async"
+                   alt="「思い出」タブの画面。いちばん上に「うれしかった日」の写真と日記の一文、その下に過去の日記のカードが横に並んでいる。">
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <!-- どういう日か = アプリの Daily pick の本物の題名（例） -->
+      <div class="lp-days">
+        <p class="lp-dayscap" id="lp-days-c">ほかの日には</p>
+        <ul aria-labelledby="lp-days-c"><li>しんみりした日</li><li>夜ふかしの日記</li><li>ひとことの日</li><li>写真のある日</li><li>はじめのころ</li></ul>
+        <p class="lp-p">ひと月が終わると、その月の記録を表紙とハイライトにまとめたマンスリーレポートも、<span class="lp-nw">ここに並びます。</span></p>
+      </div>
+    </section>
+
     <!-- U1 = ストア #03 -->
-    <section class="lp-unit lp-u-right lp-u-wide" style="--abw:560px;--abh:720px">
+    <section class="lp-unit lp-u-left lp-u-wide" style="--abw:560px;--abh:720px">
       <div class="lp-txt">
         <span class="lp-label">あの日の今日</span>
         <h2 class="lp-h2">あの日の言葉が、<span class="lp-k">今日</span>届く<span class="lp-hang">。</span></h2>
         <div class="lp-orn" aria-hidden="true"></div>
-        <p class="lp-p">「あの日の今日」を開くと、1 週間前、1 か月前、6 か月前、1 年前と、過去の記録が今日に並びます。書いた翌週から、読み返しが始まります。</p>
+        <p class="lp-p">「あの日の今日」を開くと、1 週間前、1 か月前、6 か月前、1 年前と、過去の記録が今日に並びます。書いた翌週から、読み返しが<span class="lp-nw">始まります。</span></p>
       </div>
       <div class="lp-art"><div class="lp-artbox">
         <div class="lp-dev" style="position:absolute;left:100px;top:0;width:360px;border-radius:54px;padding:9px">
@@ -644,12 +696,12 @@ a{color:inherit;text-decoration:none}
     </section>
 
     <!-- U2 = ストア #04 -->
-    <section class="lp-unit lp-u-left lp-u-wide" style="--abw:560px;--abh:720px">
+    <section class="lp-unit lp-u-right lp-u-wide" style="--abw:560px;--abh:720px">
       <div class="lp-txt">
         <span class="lp-label">引用</span>
         <h2 class="lp-h2">あの日の続きを、今日<span class="lp-k">書く</span><span class="lp-hang">。</span></h2>
         <div class="lp-orn" aria-hidden="true"></div>
-        <p class="lp-p">過去の記録を引用して、その続きを今日の日記に書けます。あの日の言葉と今日の言葉が、つながって残ります。</p>
+        <p class="lp-p">過去の記録を引用して、その続きを今日の日記に書けます。あの日の言葉と今日の言葉が、つながって<span class="lp-nw">残ります。</span></p>
       </div>
       <div class="lp-art"><div class="lp-artbox">
         <div class="lp-dev" style="position:absolute;left:100px;top:0;width:360px;border-radius:54px;padding:9px">
@@ -664,17 +716,17 @@ a{color:inherit;text-decoration:none}
     </section>
 
     <!-- U3 = ストア #05（標本箱 2×2） -->
-    <section class="lp-unit lp-u-right" style="--abw:560px;--abh:498px">
+    <section class="lp-unit lp-u-left" style="--abw:560px;--abh:498px">
       <div class="lp-txt">
         <span class="lp-label">カード</span>
         <h2 class="lp-h2">ひとことが、<span class="lp-k">絵</span>になる<span class="lp-hang">。</span></h2>
         <div class="lp-orn" aria-hidden="true"></div>
-        <p class="lp-p">最大 140 文字のひとこと。書いた記録は、本文の長さや写真の有無に応じて自動で異なるカードに変わり、それぞれの日の気持ちが、それぞれのカードで残ります。</p>
+        <p class="lp-p">最大 140 文字のひとこと。書いた記録は、本文の長さや写真の有無に応じて自動で異なるカードに変わり、それぞれの日の気持ちが、それぞれのカードで<span class="lp-nw">残ります。</span></p>
       </div>
       <div class="lp-art"><div class="lp-artbox">
         <div class="lp-lift" style="left:0;top:0;border-radius:18px">
           <div class="lp-clip" style="border-radius:16px">
-            <div class="lp-shot" style="--x:21px;--y:73px;--w:478px;--h:543px;--s0:0.5628">
+            <div class="lp-shot" style="--x:21px;--y:327px;--w:478px;--h:543px;--s0:0.5628">
               <img src="./assets/captures/05a_cinematic.jpg" width="520" height="1130" loading="lazy" decoding="async"
                    alt="写真を全面に使った日記カード。"></div>
           </div>
@@ -704,12 +756,12 @@ a{color:inherit;text-decoration:none}
     </section>
 
     <!-- U4 = ストア #06 -->
-    <section class="lp-unit lp-u-left lp-u-wide" style="--abw:560px;--abh:720px">
+    <section class="lp-unit lp-u-right lp-u-wide" style="--abw:560px;--abh:720px">
       <div class="lp-txt">
         <span class="lp-label">ギャラリー</span>
         <h2 class="lp-h2">日々が、<span class="lp-k">模様</span>になる<span class="lp-hang">。</span></h2>
         <div class="lp-orn" aria-hidden="true"></div>
-        <p class="lp-p">ホームをギャラリーに切り替えると、日記に添えた写真がタイルで並びます。文字ではなく、写真で日々をたどれます。</p>
+        <p class="lp-p">ホームをギャラリーに切り替えると、日記に添えた写真がタイルで並びます。文字ではなく、写真で日々を<span class="lp-nw">たどれます。</span></p>
       </div>
       <div class="lp-art"><div class="lp-artbox">
         <div class="lp-dev" style="position:absolute;left:100px;top:0;width:360px;border-radius:54px;padding:9px">
@@ -723,40 +775,13 @@ a{color:inherit;text-decoration:none}
       </div></div>
     </section>
 
-    <!-- U5 = ストア #07（2 冊の重ね） -->
-    <section class="lp-unit lp-u-right" style="--abw:560px;--abh:704px">
-      <div class="lp-txt">
-        <span class="lp-label">マンスリーレポート</span>
-        <h2 class="lp-h2">先月のあなたを振り返る<span class="lp-hang">。</span></h2>
-        <div class="lp-orn" aria-hidden="true"></div>
-        <p class="lp-p">ひと月が終わると、その月の記録を、月の表紙とハイライトでふり返れます。マンスリーレポートは本棚に並び、いつでも読み返せます。</p>
-      </div>
-      <div class="lp-art"><div class="lp-artbox">
-        <div class="lp-lift" style="left:83px;top:0;border-radius:18px;z-index:1">
-          <div class="lp-clip" style="border-radius:17px">
-            <div class="lp-shot" style="--x:0px;--y:128px;--w:520px;--h:926px;--s0:0.6923">
-              <img src="./assets/captures/07b_cover_june.jpg" width="520" height="1130" loading="lazy" decoding="async"
-                   alt="前の月のマンスリーレポートの表紙。"></div>
-          </div>
-        </div>
-        <div class="lp-lift" style="left:115px;top:59px;border-radius:18px;z-index:2;
-             box-shadow:0 26px 52px rgba(43,29,12,.30),0 8px 18px rgba(43,29,12,.16),0 0 48px rgba(176,122,62,.14),0 -5px 14px rgba(43,29,12,.30)">
-          <div class="lp-clip" style="border-radius:17px">
-            <div class="lp-shot" style="--x:0px;--y:128px;--w:520px;--h:926px;--s0:0.6923">
-              <img src="./assets/captures/07a_cover_july.jpg" width="520" height="1130" loading="lazy" decoding="async"
-                   alt="マンスリーレポートの表紙。その月の写真が全面に使われている。"></div>
-          </div>
-        </div>
-      </div></div>
-    </section>
-
     <!-- U6 = ストア #08（テーマ 2×2） -->
     <section class="lp-unit lp-u-left lp-u-theme" style="--abw:560px;--abh:888px">
       <div class="lp-txt">
         <span class="lp-label">テーマ</span>
         <h2 class="lp-h2">あなたの<span class="lp-k">世界観</span>を、選ぶ<span class="lp-hang">。</span></h2>
         <div class="lp-orn" aria-hidden="true"></div>
-        <p class="lp-p">テーマは 4 種類（ミッドナイト / ひだまり /雨上がりの森 / 夏の空）から選べます。選んだテーマで、アプリ全体の色合いが変わります。</p>
+        <p class="lp-p">テーマは 4 種類（ミッドナイト / ひだまり /雨上がりの森 / 夏の空）から選べます。選んだテーマで、アプリ全体の色合いが<span class="lp-nw">変わります。</span></p>
       </div>
       <div class="lp-art"><div class="lp-artbox">
         <div class="lp-dev" style="position:absolute;left:0px;top:0px;width:266px;padding:5px 5px 0;border-radius:41px 41px 0 0">

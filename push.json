@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "p-001",
+    "at": "2026-12-29T12:00:00",
+    "text": "今年もあとわずか。1年の日記を振り返ってみませんか",
+    "text_en": "The year is almost over. Look back on your entries.",
+    "open": "memories"
+  }
+]
